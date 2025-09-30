@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGBX Directory</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #0c4a6e 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(234, 179, 8, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(234, 179, 8, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .logo {
+            width: 150px;
+            height: auto;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+            animation: fadeInUp 0.6s ease-out;
+            background-color: white;
+            border-radius: 100%;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 0.6s ease-out forwards;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(234, 179, 8, 0.15), transparent);
+            transition: left 0.5s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+        .service-card:nth-child(4) { animation-delay: 0.4s; }
+        .service-card:nth-child(5) { animation-delay: 0.5s; }
+        .service-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            color: #1e40af;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .service-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-link {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, #eab308 0%, #f59e0b 100%);
+            color: #1e3a8a;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(234, 179, 8, 0.4);
+        }
+
+        .service-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(234, 179, 8, 0.6);
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            .services-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <img src="images/MGBlogo.png" alt="MGB Logo" class="logo">
+        <h1 id="title">List of MGBX Applications</h1>
+        <div class="services-container" id="servicesContainer"></div>
+    </div>
+
+    <script>
+        const baseURLs = {
+            online: 'http://202.137.117.84',
+            offline: 'http://172.31.10.143'
+        };
+
+        const services = [
+            {
+                icon: '📄',
+                title: 'Document Tracking System',
+                port: 8001
+            },
+            {
+                icon: '🖥️',
+                title: 'MGBX Portal',
+                port: 8010
+            },
+            {
+                icon: '📦',
+                title: 'Document Archiving System (RSO)',
+                port: 8007
+            },
+            {
+                icon: '🗺️',
+                title: 'Geo Maps',
+                port: 8008
+            },
+            {
+                icon: '⛏️',
+                title: 'MMD Information System',
+                port: 8015
+            },
+            {
+                icon: '🛡️🦺⛑️',
+                title: 'Safety Permit Application',
+                port: 8020
+            }
+        ];
+
+        function createServiceCards(isOnline) {
+            const container = document.getElementById('servicesContainer');
+            container.innerHTML = ''; // Clear previous cards
+            
+            const ip = isOnline ? baseURLs.online : baseURLs.offline;
+            
+            services.forEach(service => {
+                const link = `${ip}:${service.port}/`;
+            
+                const card = document.createElement('div');
+                card.className = 'service-card';
+            
+                card.innerHTML = `
+                    <span class="service-icon">${service.icon}</span>
+                    <h3 class="service-title">${service.title}</h3>
+                    <a href="${link}" class="service-link" target="_blank" rel="noopener noreferrer">Access Now</a>
+                `;
+            
+                container.appendChild(card);
+            });
+        }
+    
+        function updateView() {
+            const isOnline = navigator.onLine;
+            const title = document.getElementById('title');
+            title.textContent = isOnline
+                ? 'List of MGBX Applications'
+                : 'List of MGBX Applications (offline)';
+        
+            createServiceCards(isOnline);
+        }
+    
+        // On load
+        document.addEventListener('DOMContentLoaded', updateView);
+    
+        // On connection change
+        window.addEventListener('online', updateView);
+        window.addEventListener('offline', updateView);
+    </script>
+</body>
+</html>
